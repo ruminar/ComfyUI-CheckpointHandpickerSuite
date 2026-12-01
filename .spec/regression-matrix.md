@@ -14,6 +14,8 @@ git diff --check
 
 GitHub Actionsでは`.github/workflows/regression-tests.yml`がunit test、Python構文、JavaScript構文を同様に検証する。
 
+Comfy Registry向けの配布アーカイブには開発用の `tests/` を含めない。`.comfyignore` を使い、公開前に `comfy node pack` のアーカイブを確認する。ノード本体、削除スクリプトが参照するブリッジ、Web拡張が含まれていることも確認する。
+
 ## 仕様と回帰確認の対応
 
 | 保護対象 | 主な確認 |

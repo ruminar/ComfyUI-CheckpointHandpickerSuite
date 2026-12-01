@@ -1,0 +1,2 @@
+# Repository and CI only; ComfyUI does not need these tests at runtime.
+tests/

@@ -1,3 +1,4 @@
+import ast
 import asyncio
 import importlib.util
 import json
@@ -477,7 +478,7 @@ class StudioIntegrationTests(unittest.TestCase):
             self.assertTrue(bridge_copy.is_file())
             self.assertIn("sys.path.insert(0, str(SCRIPT_DIR))", script)
             self.assertNotIn(f"sys.path.insert(0, {str(self.suite.NODE_DIR)!r})", script)
-            compile(script, str(script_path), "exec")
+            ast.parse(script, filename=str(script_path))
 
 
 if __name__ == "__main__":
